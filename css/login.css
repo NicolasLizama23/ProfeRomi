@@ -1,0 +1,152 @@
+/* ================= Ajustes para el carrusel al lado del login ================= */
+
+#carouselExampleAutoplaying .carousel-item img {
+  width: 100%;
+  height: auto;
+  max-height: 400px;       /* Altura máxima fija */
+  object-fit: cover;       /* Recorta/centr a la imagen si no coincide */
+}
+
+@media (min-width: 768px) {
+  #carouselExampleAutoplaying {
+    height: 400px;         /* Altura fija del contenedor del carrusel */
+  }
+  #carouselExampleAutoplaying .carousel-item img {
+    height: 100%;          /* Ocupa toda la altura del carrusel */
+  }
+}
+/* ================= Estilos para el botón “Clickeame” con Edu SA Hand ================= */
+
+#btnBuenDia {
+  font-family: 'Edu SA Hand', cursive; /* fallback a cursive si no carga */
+  font-weight: 400;                    /* SemiBold (600) */
+  font-size: 1rem;                  /* opcional: mismo que fs-2 */
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s ease-in-out;
+
+  border-radius: 1.5rem;     /* opcional: bordes un poco menos redondeados */
+  padding: 0.5rem 1rem; 
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.15);
+  background-image: linear-gradient(135deg, #2874a7, #192d87);
+  border: none;
+  color: #fff;
+}
+
+#btnBuenDia:hover {
+  background-image: linear-gradient(135deg, #055c63, #16acda);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+#btnBuenDia:active,
+#btnBuenDia:focus {
+  background-image: linear-gradient(135deg, #2874a7, #192d87);
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+  transform: translateY(0);
+  outline: none;
+}
+/* Icono del boton Clickeame */
+.iconoBotonClk {
+  width: 3.5rem;        /* ancho fijo (ajústalo a tu gusto) */
+  height: 3.5rem;       /* alto fijo idéntico para que no se deforme */
+  vertical-align: middle;/* para que quede bien alineado con el texto del botón */
+  margin-left: 0.5rem;   /* opcional: separa el icono un poco del texto */
+}
+/* Espacio extra en móviles para que no queden pegados carrusel y login */
+@media (max-width: 767px) {
+  #carouselExampleAutoplaying {
+    margin-bottom: 1rem;
+  }
+}
+/* --- Formulario de Login (la tarjeta) --- */
+.card-login {
+  border: 1px solid #aaaaaa; /* Borde gris claro */
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1); /* Sombra suave */
+  border-radius: 0.5rem; /* Opcional: esquinas redondeadas */
+}
+.card-login .card-body {
+  padding: 1.5rem;
+}
+
+/* --- Imágenes del carrusel --- */
+#carouselExampleAutoplaying .carousel-item img {
+  border: 1px solid #ddd; /* Mismo borde gris claro */
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1); /* Sombra suave igual */
+  border-radius: 0.5rem; /* Opcional: esquinas redondeadas */
+}
+/* Ajuste residual: si la imagen ocupa 100% del ancho, la sombra y el borde se verán mejor
+   con un pequeño margen interno en su contenedor */
+#carouselExampleAutoplaying .carousel-item {
+  padding: 0.25rem; /* crea un ligero espacio entre la imagen y los controles del carrusel */
+}
+
+/* ================= Estilos del overlay para mostrar el GIF ================= */
+
+#gifOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  display: none;               /* Oculto por defecto */
+  justify-content: center;     /* Centra horizontalmente */
+  align-items: center;         /* Centra verticalmente */
+  z-index: 1050;               /* Por encima de todo */
+}
+
+#gifOverlay .overlay-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+}
+
+#gifOverlay img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+}
+
+/* #gifOverlay .close-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.3); 
+}    */
+#gifOverlay .close-btn:hover {
+  background: #e0e0e0;
+}
+
+/* ================= Estilo para el título del formulario (Oswald) ================= */
+.card-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 1.75rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;           /* o el color que prefieras para el texto del título */
+  margin-bottom: 1rem;   /* separa un poco el título del resto */
+}
+#profeRomi{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 2.5rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+  margin-left: 1rem;
+
+}
+/* Si quisieras solo un h4 específico dentro de la tarjeta, podrías hacer:
+.card-login .card-title { … misma regla … }
+*/

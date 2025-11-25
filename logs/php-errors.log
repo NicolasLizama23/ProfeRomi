@@ -1,0 +1,4 @@
+[04-Jun-2025 05:57:29 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function getAlumnos() in C:\xampp\htdocs\ProfeRomi\dashboard.php:13
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\ProfeRomi\dashboard.php on line 13

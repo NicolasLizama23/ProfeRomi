@@ -1,0 +1,27 @@
+/* ========================================================================
+   css/cursos.css
+   ======================================================================== */
+
+/* 1) Los <th> del thead ya llevan position-sticky y bg-light desde Bootstrap,
+   pero para asegurar el z-index más alto: */
+.tabla-sticky thead th {
+  z-index: 10; /* por encima de las celdas sticky de columnas */
+}
+
+/* 2) La primera columna (“Nº”) y segunda (“Alumno”) necesitan z-index justo
+   por debajo del header, y fondo blanco para que no se vea nada detrás. */
+.tabla-sticky th.sticky-col-1,
+.tabla-sticky td.sticky-col-1,
+.tabla-sticky th.sticky-col-2,
+.tabla-sticky td.sticky-col-2 {
+  z-index: 5;     /* debajo del z-index:10 del header, pero encima del resto */
+  background: #fff; /* fondo blanco para tapar lo que esté detrás */
+}
+
+/* Estilo para inputs de notas: que no ocupen toda la celda, sino como máximo 70px */
+.input-nota-parcial {
+  max-width: 50px;
+  display: block;
+  margin: 0 auto;
+}
+

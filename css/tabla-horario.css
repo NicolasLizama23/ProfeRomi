@@ -1,0 +1,110 @@
+/* css/tabla-horario.css */
+
+/* ————————————————  
+   1) Estilos generales para la tabla 
+   ———————————————— */
+
+/* Aseguramos que las celdas estén bien separadas y no “rompa” layout */
+.tabla-horario {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 700px;        /* que no crezca infinitamente en pantallas muy anchas */
+  margin: 0 auto;          /* centramos la tabla en su contenedor si sobra espacio */
+  border: 1px solid black;
+}
+
+/* Bordes de cada celda */
+.tabla-horario th,
+.tabla-horario td {
+  border: 1px solid #ccc;
+  vertical-align: middle;
+  white-space: nowrap;     /* evitamos que el contenido se parta en varias líneas */
+}
+
+/* Encabezados de columna */
+.tabla-horario thead th {
+  background-color: #f5cfa0; /* color claro para encabezado */
+  color: #5a3318;            /* texto oscuro */
+  font-weight: 600;
+  padding: 0.5rem;           /* tamaño moderado */
+  font-size: 1rem;
+}
+
+/* Celdas de “Bloque” en cada fila */
+.tabla-horario tbody th {
+  background-color: #fdebd0; /* tono suave */
+  color: #6e2c00;            /* texto marrón */
+  font-weight: 500;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Celdas de datos: por defecto “padding” y tamaño de texto estándar */
+.tabla-horario td {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+/* ————————————————  
+   2) Colores según la clase de cada celda 
+   ———————————————— */
+td[class="7B-horario"] {
+  background-color: #e8f8f5; /* verde muy claro */
+  color: #107c50;            /* texto verde oscuro */
+}
+
+td[class="8A-horario"] {
+  background-color: #fdebd0; /* durazno claro */
+  color: #a04000;            /* texto naranja oscuro */
+}
+
+td[class="6C-horario"] {
+  background-color: #d6eaf8; /* azul muy pálido */
+  color: #1b4f72;            /* texto azul oscuro */
+}
+
+td[class="5A-horario"] {
+  background-color: #f9ebea; /* rosa muy suave */
+  color: #a93226;            /* texto rojo oscuro */
+}
+
+td[class="5B-horario"] {
+  background-color: #fcf3cf; /* amarillo pálido */
+  color: #7d6608;            /* texto dorado oscuro */
+}
+
+/* ————————————————  
+   3) Ajustes para pantallas pequeñas 
+   ———————————————— */
+@media (max-width: 767.98px) {
+  .tabla-horario thead th,
+  .tabla-horario tbody th,
+  .tabla-horario td {
+    padding: 0.3rem;       /* más compacto en móviles */
+    font-size: 0.85rem;    /* texto más pequeño para que quepan mejor */
+  }
+}
+
+/* ————————————————  
+   4) Asegurar que el contenedor .table-responsive funcione bien 
+   ———————————————— */
+.table-responsive {
+  overflow-x: auto;               /* scroll horizontal si no cabe */
+  -webkit-overflow-scrolling: touch; /* smooth scroll en iOS */
+}
+
+/* En pantallas muy anchas, permitimos que .table-responsive ocupe todo */
+@media (min-width: 992px) {
+  .table-responsive {
+    max-width: 100%;
+  }
+}
+
+/* -----------------------------
+Clase para el fondo de la tabla de tareas
+----------------------------- */
+.fondo-tabla-tareas {
+  background-color: #343a40;  /* por ejemplo gris oscuro */
+  /* si quieres que el thead sea distinto, usa un selector separado: */
+}
+

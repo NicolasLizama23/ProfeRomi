@@ -1,0 +1,193 @@
+/* css/styles.css */
+body{
+    background-color: #f0f8ff;
+}
+
+/* Fondo Header */
+header {
+  background-color: #2a9d8f;  /* Color personalizado */
+  color: white;               /* Asegura que el texto se vea bien */
+  border: 1px solid black;
+}
+
+/* Cambiar fondo del footer */
+footer {
+  background-color: #264653;  /* Otro color personalizado */
+  color: white;               /* Texto en blanco para contraste */
+}
+
+/* Ajustar tamaño del logo en el header */
+.logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* Separación entre elementos en el header */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+/* Estilos para cada ítem de la lista de pendientes */
+#listaPendientes .list-group-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Botones de acción dentro de cada pendiente */
+.btn-accion {
+  margin-left: 8px;
+  font-size: 0.9rem;
+}
+
+/* Espacio inferior al main antes del footer */
+main {
+  min-height: calc(100vh - 200px);
+}
+
+/* Dá un pequeño margen entre texto y botones en cada pendiente */
+#listaPendientes .list-group-item > span {
+  flex: 1; /* Ocupa todo el espacio disponible */
+}
+
+/* Ajusta el tamaño de los botones "Editar" y "Eliminar" */
+#listaPendientes .btn {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+}
+
+
+/* 1) Estado “unchecked” (ni checked, ni indeterminate) → ROJO */
+.check-tarea.form-check-input:not(:checked):not(:indeterminate) {
+  /* Bootstrap por defecto dibuja la casilla blanca/azul, 
+     así que necesitamos forzar un fondo rojo y quitar cualquier “background-image” */
+  background-color: #dc3545 !important;     /* rojo “danger” */
+  border-color:     #dc3545 !important;
+  background-image: none !important;
+}
+
+/* 2) Estado “checked” → VERDE */
+.check-tarea.form-check-input:checked {
+  background-color: #198754 !important;     /* verde “success” */
+  border-color:     #198754 !important;
+  /* El “background-image” que Bootstrap inyecta para el check ✔ 
+     se superpone sobre este color, así que no lo anulamos. */
+}
+
+/* 3) Estado “indeterminate” → AMARILLO */
+.check-tarea.form-check-input:indeterminate {
+  background-color: #ffc107 !important;     /* amarillo “warning” */
+  border-color:    #ffc107 !important;
+  background-image: none !important;        /* anulamos la palomita por defecto de Bootstrap */
+}
+
+/* 4) Opcional: agrandar un poco las casillas */
+.check-tarea.form-check-input {
+  width:  1.25rem;
+  height: 1.25rem;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* 1) Agrandar la fuente de “Profesora Romi” */
+header .navbar-brand span {
+  font-size: 2rem;  /* ajústalo a tu gusto */
+  font-weight: 600; /* opcional: más negrita */
+}
+
+/* 2) Agrandar un poco los botones del navbar */
+header .navbar-nav .btn {
+  font-size: 1.1rem;        /* aumenta el tamaño de texto */
+  padding-top: 0.5rem;      /* más espacio vertical */
+  padding-bottom: 0.5rem;   /* más espacio vertical */
+}
+
+/* 3) Estilo para “link activo” (página presionada) */
+/* 
+   - En cada página (index.html, contenidos.html, cursos, etc.) debes añadir
+     manualmente la clase “active” al <a> correspondiente.
+   - Por ejemplo, en index.html:
+       <a class="btn btn-outline-light rounded-pill px-3 fw-bold active" href="index.html">Inicio</a>
+   - Y en contenidos.html, quitas “active” de “Inicio” y la pones en “Contenidos”, etc.
+*/
+header .navbar-nav .btn.active {
+  background-color: #ffffff;      /* fondo claro para indicar activo */
+  color: #2a9d8f !important;      /* mismo color del header para contraste */
+  border-color: #ffffff;          /* opcional: bordes blancos para cohesión */
+}
+
+/* ==========================================================================
+   1) En móvil (<992px), forzar la fila de ítems principales (Inicio, Contenidos, Cursos)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  /* Cuando el navbar esté colapsado, los nav-items se muestran en fila */
+  .navbar-collapse .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.5rem;            /* espacio horizontal entre los ítems */
+    flex-wrap: wrap;        /* si no entran todos, pasan a otra línea */
+    justify-content: center;/* opcional: centrar todo el grupo */
+  }
+  .navbar-collapse .navbar-nav .nav-item {
+    margin: 0;              /* quitamos márgenes verticales predeterminados */
+  }
+}
+
+/* ==========================================================================
+   2) En móvil (<992px), hacer que el submenu “Cursos” sea horizontal y flote
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  /* 2.1) El padre (li.nav-item.dropdown) debe ser relativo para que el submenu flote sobre él */
+  .navbar-nav .nav-item.dropdown {
+    position: relative;
+  }
+
+  /* 2.2) Forzamos el dropdown-menu de “Cursos” a ser fila y posicionamiento absoluto */
+  .navbar-nav .nav-item.dropdown .dropdown-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    position: absolute !important;
+    top: 100% !important;         /* justo debajo del botón “Cursos” */
+    left: auto !important;
+    right: 0 !important;        /* alineado al lado izquierdo del botón */
+    background-color: #fff;       /* fondo blanco */
+    border-radius: 0.25rem;       /* bordes redondeados */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    padding: 0.5rem !important;
+    white-space: nowrap;          /* que no se rompa el texto */
+    z-index: 1000;                /* para que flote sobre el contenido */
+    overflow-x: auto;             /* scroll horizontal si hay muchos cursos */
+  }
+
+  /* 2.3) Cada “dropdown-item” solo ocupa el ancho de su texto, con un pequeño margen */
+  .navbar-nav .nav-item.dropdown .dropdown-menu .dropdown-item {
+    flex: 0 0 auto;
+    margin: 0 0.25rem;
+  }
+}
+
+/* ==========================================================================
+   3) Para pantallas ≥992px (escritorio), no aplicar ninguno de los cambios anteriores
+   ========================================================================== */
+/* Basta no incluir aquí las reglas 2.x: el comportamiento será el default de Bootstrap,
+   que muestra el dropdown como lista vertical debajo de “Cursos”. */
+
+.iconoSalir{
+  width: 1.7rem;        
+  height: 1.7rem;       
+  vertical-align: middle;
+  margin-left: 0.5rem;   
+
+}

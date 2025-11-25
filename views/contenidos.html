@@ -1,0 +1,344 @@
+<!-- views/contenidos.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profe Romi – Contenidos</title>
+
+  <!-- 1) BOOTSTRAP CSS (CDN) – igual en LOCAL y HOSTING -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- 2) ESTILOS PROPIOS -->
+  <!-- LOCAL: las carpetas están en /proferomi/, pero desde la vista usamos rutas relativas -->
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/contenidos.css" />
+  <link rel="stylesheet" href="/css/tabla-horario.css" />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <link rel="icon" href="/assets/iconos/favicon-32x32.png" />
+
+  <!-- HOSTING (si subes todo a /ProfeRomi/ en public_html):
+  <link rel="stylesheet" href="/ProfeRomi/proferomi/css/styles.css" />
+  <link rel="stylesheet" href="/ProfeRomi/proferomi/css/contenidos.css" />
+  <link rel="stylesheet" href="/ProfeRomi/proferomi/css/tabla-horario.css" />
+  <link rel="stylesheet" href="/ProfeRomi/proferomi/css/fonts.css" />
+  <link rel="icon" href="/ProfeRomi/proferomi/assets/iconos/favicon-32x32.png" />
+  -->
+
+  <!-- HOSTING (si solo subiste la carpeta proferomi/ directamente al root de public_html):
+  <link rel="stylesheet" href="/proferomi/css/styles.css" />
+  <link rel="stylesheet" href="/proferomi/css/contenidos.css" />
+  <link rel="stylesheet" href="/proferomi/css/tabla-horario.css" />
+  <link rel="stylesheet" href="/proferomi/css/fonts.css" />
+  <link rel="icon" href="/proferomi/assets/iconos/favicon-32x32.png" />
+  -->
+</head>
+
+<body class="m-0 p-0">
+  <!-- HEADER -->
+  <header class="shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light container">
+      <!-- 3) Enlace al dashboard -->
+      <!-- LOCAL: -->
+      <a class="navbar-brand d-flex align-items-center" href="/dashboard.php">
+        <img src="/assets/img/icono-ponyo.png" alt="Logo Profe" class="logo me-2" />
+        <span class="h5 mb-0 text-light" id="profeRomi">Profesora Romi</span>
+      </a>
+      <!-- HOSTING (subcarpeta /ProfeRomi/): 
+      <a class="navbar-brand d-flex align-items-center" href="/ProfeRomi/proferomi/dashboard.php">
+        <img src="/ProfeRomi/proferomi/assets/img/icono-ponyo.png" alt="Logo Profe" class="logo me-2" />
+        <span class="h5 mb-0 text-light" id="profeRomi">Profesora Romi</span>
+      </a>
+      -->
+      <!-- HOSTING (solo proferomi/ en raíz):
+      <a class="navbar-brand d-flex align-items-center" href="/proferomi/dashboard.php">
+        <img src="/proferomi/assets/img/icono-ponyo.png" alt="Logo Profe" class="logo me-2" />
+        <span class="h5 mb-0 text-light" id="profeRomi">Profesora Romi</span>
+      </a>
+      -->
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-flex align-items-center">
+          <!-- 4) Botón “Inicio” -->
+          <li class="nav-item mx-1">
+            <!-- LOCAL: -->
+            <a class="btn btn-outline-light rounded-pill px-3 fw-bold" href="/dashboard.php" id="botones">
+              Inicio
+            </a>
+            <!-- HOSTING (/ProfeRomi/): 
+            <a class="btn btn-outline-light rounded-pill px-3 fw-bold" href="/ProfeRomi/proferomi/dashboard.php" id="botones">
+              Inicio
+            </a>
+            -->
+            <!-- HOSTING (solo proferomi/ en raíz): 
+            <a class="btn btn-outline-light rounded-pill px-3 fw-bold" href="/proferomi/dashboard.php" id="botones">
+              Inicio
+            </a>
+            -->
+          </li>
+
+          <!-- 5) Botón “Contenidos” (activo) -->
+          <li class="nav-item mx-1">
+            <!-- LOCAL: -->
+            <a class="btn btn-outline-light rounded-pill px-3 fw-bold active" href="/contenidos.php" id="botones">
+              Contenidos
+            </a>
+            <!-- HOSTING (/ProfeRomi/): 
+            <a class="btn btn-outline-light rounded-pill px-3 fw-bold active" href="/ProfeRomi/proferomi/contenidos.php" id="botones">
+              Contenidos
+            </a>
+            -->
+            <!-- HOSTING (solo proferomi/ en raíz): 
+            <a class="btn btn-outline-light rounded-pill px-3 fw-bold active" href="/proferomi/contenidos.php" id="botones">
+              Contenidos
+            </a>
+            -->
+          </li>
+
+          <!-- 6) Dropdown “Cursos” -->
+          <li class="nav-item dropdown mx-1">
+            <a
+              class="btn btn-outline-light rounded-pill px-3 fw-bold dropdown-toggle"
+              href="#"
+              id="cursosDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Cursos
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cursosDropdown">
+              <!-- Ejemplo para Curso 5A -->
+              <li>
+                <!-- LOCAL: -->
+                <a class="dropdown-item" href="/cursos/curso_5a/index.php" id="botones">Curso 5A</a>
+                <!-- HOSTING (/ProfeRomi/):
+                <a class="dropdown-item" href="/ProfeRomi/proferomi/cursos/curso_5a/index.php" id="botones">Curso 5A</a>
+                -->
+                <!-- HOSTING (solo proferomi/ en raíz):
+                <a class="dropdown-item" href="/proferomi/cursos/curso_5a/index.php" id="botones">Curso 5A</a>
+                -->
+              </li>
+              <!-- Repetir para 5B, 6C, 7B, 8A con la misma lógica de rutas -->
+              <li>
+                <a class="dropdown-item" href="/cursos/curso_5b/index.php" id="botones">Curso 5B</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/cursos/curso_6c/index.php" id="botones">Curso 6C</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/cursos/curso_7b/index.php" id="botones">Curso 7B</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/cursos/curso_8a/index.php" id="botones">Curso 8A</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN: Contenidos de Cursos ===== -->
+  <main class="container my-4">
+    <h2 class="mb-4" id="sub-titulos">Contenidos de Cursos</h2>
+
+    <div class="row">
+      <!-- 7) Tarjeta Curso 5A -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-header bg-danger-subtle text-black">
+            <h5 id="tit-curso">Curso 5° A</h5>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <!-- Formulario de subida de archivos (id="form-5A") -->
+            <!-- El JS (../js/contenidos.js) se encargará de:
+                 • Escuchar el evento submit,
+                 • Enviar el archivo por AJAX a un endpoint PHP (p.ej. upload.php),
+                 • Actualizar la lista de archivos (ul#list-5A). -->
+            <form id="form-5A" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="upload-5A" class="form-label">Subir archivo</label>
+                <input class="form-control" type="file" id="upload-5A" name="archivo" required />
+              </div>
+              <button type="submit" class="btn btn-success w-100">Subir</button>
+            </form>
+            <hr />
+            <h6>Archivos 5°A:</h6>
+            <ul id="list-5A" class="list-group archivos-listado"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8) Tarjeta Curso 5B -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-header bg-warning-subtle text-black">
+            <h5 id="tit-curso">Curso 5° B</h5>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <form id="form-5B" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="upload-5B" class="form-label">Subir archivo</label>
+                <input class="form-control" type="file" id="upload-5B" name="archivo" required />
+              </div>
+              <button type="submit" class="btn btn-success w-100">Subir</button>
+            </form>
+            <hr />
+            <h6>Archivos 5°B:</h6>
+            <ul id="list-5B" class="list-group archivos-listado"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9) Tarjeta Curso 6C -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-header bg-info-subtle text-black">
+            <h5 id="tit-curso">Curso 6° C</h5>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <form id="form-6C" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="upload-6C" class="form-label">Subir archivo</label>
+                <input class="form-control" type="file" id="upload-6C" name="archivo" required />
+              </div>
+              <button type="submit" class="btn btn-success w-100">Subir</button>
+            </form>
+            <hr />
+            <h6>Archivos 6°C:</h6>
+            <ul id="list-6C" class="list-group archivos-listado"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10) Tarjeta Curso 7B -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-header bg-success-subtle text-black">
+            <h5 id="tit-curso">Curso 7° B</h5>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <form id="form-7B" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="upload-7B" class="form-label">Subir archivo</label>
+                <input class="form-control" type="file" id="upload-7B" name="archivo" required />
+              </div>
+              <button type="submit" class="btn btn-success w-100">Subir</button>
+            </form>
+            <hr />
+            <h6>Archivos 7°B:</h6>
+            <ul id="list-7B" class="list-group archivos-listado"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11) Tarjeta Curso 8A -->
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-header bg-primary-subtle text-black">
+            <h5 id="tit-curso">Curso 8° A</h5>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <form id="form-8A" enctype="multipart/form-data">
+              <div class="mb-3">
+                <label for="upload-8A" class="form-label">Subir archivo</label>
+                <input class="form-control" type="file" id="upload-8A" name="archivo" required />
+              </div>
+              <button type="submit" class="btn btn-success w-100">Subir</button>
+            </form>
+            <hr />
+            <h6>Archivos 8°A:</h6>
+            <ul id="list-8A" class="list-group archivos-listado"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-light py-3 mt-4">
+    <div class="container d-flex justify-content-between">
+      <div>&copy; 2025 Profe Romi. Todos los derechos reservados.</div>
+      <div>
+        Contacto:
+        <a href="mailto:proferomi@gmail.com" class="text-decoration-none text-light">
+          proferomi@gmail.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL para confirmar eliminación de archivo -->
+  <div
+    class="modal fade"
+    id="confirmArchivoModal"
+    tabindex="-1"
+    aria-labelledby="confirmArchivoLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmArchivoLabel">Confirmar eliminación</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+        <div class="modal-body">
+          ¿Estás segura de que deseas eliminar este archivo?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" id="confirmArchivoBtn">
+            Sí, eliminar
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="cancelArchivoBtn"
+            data-bs-dismiss="modal"
+          >
+            No, conservar archivo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12) BOOTSTRAP JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- 13) JavaScript de lógica de contenidos (AJAX subida/eliminación) -->
+  <!-- LOCAL: -->
+  <script src="/js/contenidos.js"></script>
+  <!-- HOSTING (/ProfeRomi/): 
+  <script src="/ProfeRomi/proferomi/js/contenidos.js"></script>
+  -->
+  <!-- HOSTING (solo proferomi/ en raíz): 
+  <script src="/proferomi/js/contenidos.js"></script>
+  -->
+</body>
+</html>
+

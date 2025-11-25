@@ -1,0 +1,165 @@
+/* css/fonts.css */
+
+/* Edu SA Hand Regular (400) */
+@font-face {
+  font-family: 'Edu SA Hand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/Edu_SA_Hand/EduSAHand-Regular.ttf') format('truetype');
+}
+
+/* Edu SA Hand Medium (500) */
+@font-face {
+  font-family: 'Edu SA Hand';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/Edu_SA_Hand/EduSAHand-Medium.ttf') format('truetype');
+}
+
+/* Edu SA Hand SemiBold (600) */
+@font-face {
+  font-family: 'Edu SA Hand';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/Edu_SA_Hand/EduSAHand-SemiBold.ttf') format('truetype');
+}
+
+/* Edu SA Hand Bold (700) */
+@font-face {
+  font-family: 'Edu SA Hand';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/Edu_SA_Hand/EduSAHand-Bold.ttf') format('truetype');
+}
+
+/* css/fonts.css */
+
+/* 1) Oswald Regular (400) */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/Oswald/Oswald-Regular.ttf') format('truetype');
+}
+
+/* 2) Oswald Medium (500) – opcional */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/Oswald/Oswald-Medium.ttf') format('truetype');
+}
+
+/* 3) Oswald SemiBold (600) – para títulos si quieres un peso más fuerte */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/Oswald/Oswald-SemiBold.ttf') format('truetype');
+}
+
+/* 4) Oswald Light (300) – opcional para cuerpos de texto ligeros */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../assets/fonts/Oswald/Oswald-Light.ttf') format('truetype');
+}
+
+/* 5) Oswald ExtraLight (200) – aún más ligero, opcional */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('../assets/fonts/Oswald/Oswald-ExtraLight.ttf') format('truetype');
+}
+#profeRomi{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 2.5rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+  margin-left: 1rem;
+}
+
+#botones{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 1.15rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+}
+
+#cursosDropdown{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 1.25rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+}
+#botonSalir{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 1.15rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #ffffff;
+  background-color: rgb(168, 44, 44);
+}
+
+#sub-titulos{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 2.5rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+}
+#tit-curso{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 1.5rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+
+}
+#sub-titulos2{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 2rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+}
+#botonesAgg{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 300;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 1.1rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 1px;
+  line-height: 1;
+  color: #ffffff;
+
+}
+
+.modal-title{
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;      /* usa Oswald-SemiBold para un título más destacado */
+  font-size: 1.7rem;    /* por ejemplo, si quieres un poco más grande */
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #333;
+
+}

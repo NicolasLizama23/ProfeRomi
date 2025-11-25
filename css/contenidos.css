@@ -1,0 +1,85 @@
+/* Límite de altura para la lista de archivos en cada card */
+.card-body .list-group {
+  max-height: 200px;    /* O el valor que prefieras */
+  /* DEBUG: Verificar que .card-body .list-group está aplicando el max-height correctamente */
+}
+
+/* =================== estilos para listado de contenidos =================== */
+
+/* 1) Nombre del archivo en tamaño más pequeño */
+.archivo-nombre {
+  font-size: 0.85rem;   /* Ajusta a tu preferencia: 0.8rem, 0.9rem, etc. */
+  line-height: 1.2;
+  color: #333333;
+  /* DEBUG: Comprobar que el estilo de .archivo-nombre se aplica al renderizar la lista */
+}
+
+/* 2) El icono de la extensión puede ser ligeramente más grande que el texto */
+.archivo-icono {
+  font-size: 1rem;  /* Emoji o icono tendrá tamaño normal de texto */
+  vertical-align: middle;
+  /* DEBUG: Confirmar que .archivo-icono está alineado y dimensionado correctamente */
+}
+
+/* 3) Botón de eliminación: color de fondo transparente, borde rojo y ❌ en rojo */
+.btn-eliminar-archivo {
+  border-color: #dc3545;        /* borde rojo (Bootstrap .btn-danger) */
+  color: #dc3545;
+  background-color: transparent;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  /* DEBUG: Verificar que el botón .btn-eliminar-archivo se muestre con borde y color correctos */
+}
+
+.btn-eliminar-archivo:hover {
+  background-color: rgba(220, 53, 69, 0.1); /* fondo rojizo claro */
+  color: #a71d2a;
+  border-color: #a71d2a;
+  /* DEBUG: Validar que hover en .btn-eliminar-archivo cambia el color y borde */
+}
+
+/* 4) Asegurarse de que el UL de archivos permita scroll si hay muchos */
+.list-group.archivos-listado {
+  max-height: 12rem;   /* ajusta la altura que necesites */
+  overflow-y: auto;
+  /* DEBUG: Comprobar que overflow-y funciona y se genera scroll cuando haya más elementos */
+}
+
+/* Opcional: espaciado entre icono y texto */
+.archivo-icono + .archivo-nombre {
+  margin-left: 0.25rem;
+  /* DEBUG: Asegurar que haya separación adecuada entre icono y nombre */
+}
+
+/* Después, “cualquier etiqueta” con class="5A-contenido” */
+[class~="5A-contenido"] {
+  background-color: #f9ebea; /* rosa muy suave */
+  color:            #a93226; /* texto rojo oscuro */
+}
+
+/* Igual para el resto: */
+
+[class~="5B-contenido"] {
+  background-color: #fcf3cf; /* amarillo pálido */
+  color:            #7d6608; /* texto dorado oscuro */
+}
+
+[class~="6C-contenido"] {
+  background-color: #d6eaf8; /* azul muy pálido */
+  color:            #1b4f72; /* texto azul oscuro */
+}
+
+[class~="7B-contenido"] {
+  background-color: #e8f8f5; /* verde muy claro */
+  color:            #107c50; /* texto verde oscuro */
+}
+
+[class~="8A-contenido"] {
+  background-color: #fdebd0; /* durazno claro */
+  color:            #a04000; /* texto naranja oscuro */
+}
